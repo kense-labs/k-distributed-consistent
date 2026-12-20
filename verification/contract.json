@@ -1,0 +1,8 @@
+{
+  "scope": "一致性散列环路由器，将键哈希顺时针映射至首个不小于该哈希的节点令牌，超最大令牌回绕至最小令牌节点。",
+  "domain": "环节点数 0..3 与键哈希 0..10 共 36 组一致性散列定位。",
+  "mutant": [
+    "        if tokens[i] >= key_hash && (best_idx == -1 || tokens[i] < best_tok) {",
+    "        if tokens[i] > key_hash && (best_idx == -1 || tokens[i] < best_tok) {"
+  ]
+}
