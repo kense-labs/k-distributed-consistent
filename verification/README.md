@@ -1,0 +1,28 @@
+# 有限域契约验证
+
+- 实现提交 `b78105c4e6edc748a3888271a81b5a4078fcdc3e`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- [端到端程序](../tests/e2e.k) 通过。验证范围为一致性散列环路由器，将键哈希顺时针映射至首个不小于该哈希的节点令牌，超最大令牌回绕至最小令牌节点。
+- [独立判据及枚举](model.k) 生成 16 个观察值，期望为真的有 8 个，为假的有 8 个。
+- 输入边界为环节点数 0..3 与键哈希 0..10 共 36 组一致性散列定位。
+- 契约文件 SHA-256 为 `d03aafe0bbf4e3547f04cc9d7243611a0a1d1b6388dc0c2526741f43800c906a`。
+
+## 结果
+
+```text
+states: 31 generated, 16 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=15 Evaluate=15
+VERDICT: PASS
+states: 33 generated, 17 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=16 Evaluate=16
+VERDICT: PASS
+```
+
+TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的循环确定。每行包含编号、独立预期、实际判定与后置条件。模型校验判定相符且后置条件成立。检查对象是实际 K 代码在有限域内的结果表，不覆盖未枚举输入、真实并发交错、编译器正确性或外部服务行为。
+
+## 反例
+
+在临时副本把 `        if tokens[i] >= key_hash && (best_idx == -1 || tokens[i] < best_tok) {` 改为 `        if tokens[i] > key_hash && (best_idx == -1 || tokens[i] < best_tok) {` 后，第 10 号观察值出现反例。预期 1，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+
+## 复核
+
+运行 `k run tests/e2e.k` 和 `k run verification/model.k`。正式复核使用 kense 主仓库的 [验证脚本](https://github.com/kense-labs/kense/blob/main/ecosystem/verify.py) 和 dmoka/skills 的 model-check-design 工具。
