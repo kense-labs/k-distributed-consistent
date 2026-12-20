@@ -1,6 +1,6 @@
 # k-distributed-consistent
 
-K0783 · 一致性散列 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0783 · 一致性散列 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 一致性散列环路由器，将键哈希顺时针映射至首个不小于该哈希的节点令牌，超最大令牌回绕至最小令牌节点。
 
@@ -11,7 +11,7 @@ K0783 · 一致性散列 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import distributed_consistent;`：
 
 ```sh
-k add kense-labs/k-distributed-consistent --version "^0.1.0"
+k add kense-labs/k-distributed-consistent --version "^0.1.1"
 k lock
 k audit
 ```
