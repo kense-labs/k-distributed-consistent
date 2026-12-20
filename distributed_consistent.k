@@ -1,7 +1,7 @@
 namespace distributed_consistent;
 
 import std;
-import .internal.core;
+import .internal.distributed_consistent_core;
 
 struct RingAssign {
     ok:       bool = false,
@@ -30,6 +30,6 @@ fn assign_key(tokens: const i64[:], n: i64, key_hash: i64) -> RingAssign {
     if best_idx >= 0 {
         return RingAssign { ok: true, rc: 0, node_idx: best_idx, wrapped: false };
     }
-    let wrap_idx = core::min_token_idx(tokens, n);
+    let wrap_idx = distributed_consistent_core::min_token_idx(tokens, n);
     return RingAssign { ok: true, rc: 0, node_idx: wrap_idx, wrapped: true };
 }

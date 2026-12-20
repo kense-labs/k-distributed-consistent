@@ -1,4 +1,4 @@
-namespace core;
+namespace distributed_consistent_core;
 
 import std;
 
