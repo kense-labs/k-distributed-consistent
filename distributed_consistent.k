@@ -10,12 +10,12 @@ struct RingAssign {
     wrapped:  bool = false,
 }
 
-fn consistent_diagnostic(rc: i64) -> const u8[:] {
+inline fn consistent_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     return "empty hash ring or negative key hash";
 }
 
-fn assign_key(tokens: const i64[:], n: i64, key_hash: i64) -> RingAssign {
+inline fn assign_key(tokens: const i64[:], n: i64, key_hash: i64) -> RingAssign {
     if n <= 0 || n > tokens.len || key_hash < 0 {
         return RingAssign { ok: false, rc: 1, node_idx: -1, wrapped: false };
     }
